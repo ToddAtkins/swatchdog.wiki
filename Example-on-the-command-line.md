@@ -11,8 +11,8 @@ export JBOSS_LOG
 
 
 if [ -f $PID_FILE ]; then
-echo 'killing process ' `cat $PID_FILE`
-kill -9 `cat $PID_FILE`
+    echo 'killing process ' `cat $PID_FILE`
+    kill -9 `cat $PID_FILE`
 fi
 
 ~/swatchdog-3.2.4/swatchdog --tail-file=$JBOSS_LOG --daemon --pid-file $PID_FILE
