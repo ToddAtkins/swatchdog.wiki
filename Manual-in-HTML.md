@@ -344,7 +344,11 @@
 </dl>
 
 <h1 id="CONFIGURATION-EXAMPLE">CONFIGURATION EXAMPLE</h1>
-
+<pre>perlcode my $fsf_regex = '\d{2}:\d{2}:\d{2}\s+(.* file system full)';
+watchfor /$fsf_regex/
+    threshold track_by=$1,type=limit,count=1,seconds=60
+    echo
+    bell</pre>
 <p>In this example, a line which contains the string &quot;file system full&quot; will be echoed and the screen bell will sound. Also, <b>threshold</b> will use what is matched within the parentheses as its key rather than trying to use the log message with its time stamp cut out. Multiple instances of the message will not be echoed if they appear within a minute of the first one. Instead the following message will be acted upon after the time interval has expired.</p>
 
 <h1 id="SEE-ALSO">SEE ALSO</h1>
