@@ -179,11 +179,19 @@
 
 <p>Each line should contain a keyword and a, sometimes optional, value for that keyword. The keyword and value are separated by a space or an equal (=) sign.</p>
 
-<p>watchfor regex</p>
-
-<p>ignore regex</p>
-
 <dl>
+
+<dt id="watchfor-regex">watchfor regex</p></dt>
+<dd>
+<p>Followed by one or more action lines (together called a "watchfor block").  Indenting of action lines is optional, but good for readability. By default, no further watchfor/ignore lines are processed (see "continue" below to override this default)
+</p>
+</dd>
+
+<dt id="ignore-regex">ignore regex</dt>
+<dd><p>Ignores this regex.  No further lines in the configuration file are processeed</p>
+</dd>
+
+<h4>Actions for the most recent watchfor line:</h4>
 
 <dt id="echo-modes"><b>echo [modes]</b></dt>
 <dd>
@@ -197,16 +205,18 @@
 <p>Echo the matched line, and send a bell <i>N</i> times (default = 1).</p>
 
 </dd>
+
 <dt id="exec-command"><b>exec command</b></dt>
-<dd>
 
+<dd>
 <p>Execute <i>command</i>. The <i>command</i> may contain variables which are substituted with fields from the matched line. A <i>$N</i> will be replaced by the <i>Nth</i> field in the line. A <i>$0</i> or <i>$*</i> will be replaced by the entire line.</p>
-
 </dd>
-<dt id="mail-addresses-address:address:...-subject-your_text_here"><b>mail [addresses=address:address:...][,subject=your_text_here]</b></dt>
+
+<dt id="mail-addresses-address:address:...-subject-your_text_here"><b>mail [addresses=address:address:...][,subject=your_text_here]</b>
+</dt>
 <dd>
 
-<p>Send <i>mail</i> to <i>address(es)</i> containing the matched lines as they appear (default address is the user who is running the program).</p>
+<p>Send <i>mail</i> to <i>address(es)</i> containing the matched lines as they appear (default address is the user who is running the program).   Special characters like "@" need to be escaped with a backslash.</p>
 
 </dd>
 <dt id="pipe-command-keep_open"><b>pipe command[,keep_open]</b></dt>
@@ -241,6 +251,7 @@
 </ul>
 
 </dd>
+
 <dt id="threshold-track_by-key-type-limit-threshold-both-count-number-seconds-number"><b>threshold track_by=key, type=&lt;limit|threshold|both</b>, count=number, seconds=number&gt;</dt>
 <dd>
 
@@ -251,7 +262,7 @@
 <dt id="track_by"><b>track_by</b></dt>
 <dd>
 
-<p>The value of this should be something that is unique to the <b>watchfor</b> regular expression. Tip: enclose unique parts of the regular expression in parentheses, then use the sub matches as part of the value (e.g. track_by=&quot;$2:$4&quot;).</p>
+<p>Optional. The value of this should be something that is unique to the <b>watchfor</b> regular expression. Tip: enclose unique parts of the regular expression in parentheses, then use the sub matches as part of the value (e.g. track_by=&quot;$2:$4&quot;).  If not specified, the whole log line is used.</p>
 
 </dd>
 <dt id="type"><b>type</b></dt>
@@ -264,13 +275,13 @@
 <dt id="limit"><b>limit</b></dt>
 <dd>
 
-<p>Perform action(s) for the first &quot;<b>count</b>&quot; matches during the time interval specified by &quot;<b>seconds</b>&quot;, then ignore events for the rest of the time interval (kind of like throttle)</p>
+<p>Perform action(s) for the first &quot;<b>count</b>&quot; matches during the time interval specified by &quot;<b>seconds</b>&quot;, then ignore events (for the current watchfor expression) for the rest of the time interval (kind of like throttle)</p>
 
 </dd>
 <dt id="threshold"><b>threshold</b></dt>
 <dd>
 
-<p>Perform action(s) on each match for up to <b>count</b> matches during the time interval specified by <b>seconds</b></p>
+<p>Perform action(s) on each match <del>for up to</del> <i>after</i> <b>count</b> matches during the time interval specified by <b>seconds</b></p>
 
 </dd>
 <dt id="both"><b>both</b></dt>
