@@ -255,8 +255,7 @@
 <dt id="threshold-track_by-key-type-limit-threshold-both-count-number-seconds-number"><b>threshold track_by=key, type=&lt;limit|threshold|both</b>, count=number, seconds=number&gt;</dt>
 <dd>
 
-<p>Thresholding can be done for the complete <b>watchfor</b> block and/or for individual actions. Add &quot;threshold=on&quot; as an option along with the other threshold options when thresholding an individual action.</p>
-
+<p>Thresholding can be done for the complete <b>watchfor</b> block and/or for individual actions. Add &quot;threshold=on&quot; as an option along with the other threshold options when thresholding an individual action.  There is no way to set a default threshold.</p>
 <dl>
 
 <dt id="track_by"><b>track_by</b></dt>
